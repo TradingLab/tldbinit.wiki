@@ -109,6 +109,10 @@ Some messages appears:
     o
     pg_ctl -D tldb -l archivo_de_registro start
 
+## dropdb -- erase database cluster
+
+    $ dropdb tldb
+
 ## Starting the Database Server
 
 
