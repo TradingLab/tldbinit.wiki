@@ -16,7 +16,7 @@ This command will install the packages needed for a database management system c
 
 ### initdb -- create a new PostgreSQL database cluster 
 
-Initialize the determine the database cluster:
+Initialize the disk area for database cluster:
 
     $ initdb -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
@@ -65,9 +65,9 @@ Now you can start the database server with these commands:
 
 or
 
-pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -l reg_file start
+    pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -l reg_file start
 
-Now create the database "tldb"
+Now create the database cluster "tldb"
 
     $ initdb tldb
 
@@ -109,13 +109,8 @@ Some messages appears:
     o
     pg_ctl -D tldb -l archivo_de_registro start
 
-### dropdb -- Erase a new PostgreSQL database cluster
-
-To delete this database execute:
-
-    $ dropdb tldb
-
 ## Starting the Database Server
+
 
     $ postgres -D tldb
 
@@ -123,30 +118,38 @@ or
 
     $ postgres -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
+## createdb
+
 Finally create your database tldb
 
     $ createdb tldb
 
+### dropdb -- Erase a new PostgreSQL database cluster
+
+To delete this database execute:
+
+    $ dropdb tldb
+
 
 # Running the database
 
-Enter the PostgreSQL line command for manual maintenance.
+Once create the database tldb then enter the PostgreSQL line command for manual maintenance.
 
-$ psql tldb
+    $ psql tldb
 
 Then you can enter commands, to obtain a complete list of online commands enter \?.
 
-tldb=# \?
+    tldb=# \?
 
 # PostgreSQL tools
 
 The PostgreSQL administrator:
 
-$ pgadmin3
+    $ pgadmin3
 
 The PostgreSQL Access, an interface for the database management:
 
-$ pgaccess
+    $ pgaccess
 
 # References
 
