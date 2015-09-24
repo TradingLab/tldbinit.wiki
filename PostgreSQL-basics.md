@@ -109,10 +109,6 @@ Some messages appears:
     o
     pg_ctl -D tldb -l archivo_de_registro start
 
-## dropdb -- erase database cluster
-
-    $ dropdb tldb
-
 ## Starting the Database Server
 
 
@@ -128,7 +124,7 @@ Finally create your database tldb
 
     $ createdb tldb
 
-### dropdb -- Erase a new PostgreSQL database cluster
+### dropdb -- Erase a new PostgreSQL database
 
 To delete this database execute:
 
