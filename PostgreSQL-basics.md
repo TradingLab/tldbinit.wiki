@@ -10,7 +10,7 @@ e.g. the directory in another hard disk could be:
 
 Open a terminal and execute the following commands:
 
-$ sudo apt-get install postgresql
+    $ sudo apt-get install postgresql
 
 This command will install the packages needed for a database management system complete data, which inlcudes the postgres server, the client psql command line and other important tools that will be described later. 
 
@@ -18,8 +18,9 @@ This command will install the packages needed for a database management system c
 
 Initialize the determine the database cluster:
 
-$ initdb -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
+    $ initdb -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
+The messages generated
 
     Los archivos de este cluster serán de propiedad del usuario «jordi».
     Este usuario también debe ser quien ejecute el proceso servidor.
@@ -60,7 +61,7 @@ $ initdb -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
 Now you can start the database server with these commands:
 
-$ postgres-D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
+    $ postgres-D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
 or
 
@@ -68,7 +69,7 @@ pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -
 
 Now create the database "tldb"
 
-$ initdb tldb
+    $ initdb tldb
 
 Some messages appears:
 
@@ -108,28 +109,34 @@ Some messages appears:
     o
     pg_ctl -D tldb -l archivo_de_registro start
 
+### dropdb -- Erase a new PostgreSQL database cluster
 
 To delete this database execute:
 
-### dropdb -- Erase a new PostgreSQL database cluster
-
-$ dropdb mydb
+    $ dropdb tldb
 
 ## Starting the Database Server
 
-$ postgres -D /usr/local/pgsql/data
+    $ postgres -D tldb
+
+or
+
+    $ postgres -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
+
+Finally create your database tldb
+
+    $ createdb tldb
 
 
-
-# PostgreSQL commands
+# Running the database
 
 Enter the PostgreSQL line command for manual maintenance.
 
-$ psql mydb
+$ psql tldb
 
 Then you can enter commands, to obtain a complete list of online commands enter \?.
 
-mydb=# \?
+tldb=# \?
 
 # PostgreSQL tools
 
