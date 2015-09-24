@@ -15,18 +15,48 @@ $ sudo apt-get install postgresql
 This command will install the packages needed for a database management system complete data, which inlcudes the postgres server, the client psql command line and other important tools that will be described later. 
 
 ### initdb -- create a new PostgreSQL database cluster 
-$ initdb mydb 
-### dropdb -- Erase a new PostgreSQL database cluster
-$ dropdb mydb 
-
 
 Initialize the determine the database cluster:
 
-$ dbinit -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
+$ initdb -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
 
-"ATENCION: activando autentificación «trust» para conexiones locales.
-Puede cambiar esto editando pg_hba.conf o usando el parámetro -A,
-o --auth-local y --auth-host la próxima vez que ejecute initdb."
+
+    Los archivos de este cluster serán de propiedad del usuario «jordi».
+    Este usuario también debe ser quien ejecute el proceso servidor.
+    El cluster será inicializado con configuración regional «es_ES.UTF-8».
+    La codificación por omisión ha sido por lo tanto definida a «UTF8».
+    La configuración de búsqueda en texto ha sido definida a «spanish».
+    
+    corrigiendo permisos en el directorio existente /var/run/media/jordi/aeb69ef0-   aa4d-4545-8cd4-8f6aa18f302f/jordi/data ... hecho
+    creando subdirectorios ... hecho
+    seleccionando el valor para max_connections ... 100
+    seleccionando el valor para shared_buffers ... 32MB
+    creando archivos de configuración ... hecho
+    creando base de datos template1 en /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data/base/1 ... hecho
+    inicializando pg_authid ... hecho
+    inicializando dependencias ... hecho
+    creando las vistas de sistema ... hecho
+    cargando las descripciones de los objetos del sistema ... hecho
+    creando algoritmos de ordenamiento ... hecho
+    creando conversiones ... hecho
+    creando diccionarios ... hecho
+    estableciendo privilegios en objetos predefinidos ... hecho
+    creando el esquema de información ... hecho
+    instalando el lenguaje PL/pgSQL ... hecho
+    haciendo vacuum a la base de datos template1 ... hecho
+    copiando template1 a template0 ... hecho
+    copiando template1 a postgres ... hecho
+    
+    ATENCIÓN: activando autentificación «trust» para conexiones locales.
+    Puede cambiar esto editando pg_hba.conf o usando el parámetro -A,
+    o --auth-local y --auth-host la próxima vez que ejecute initdb.
+    
+    Completado. Puede iniciar el servidor de bases de datos usando:
+    
+    postgres -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data
+    o
+    pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -l archivo_de_registro start
+
 
 Now you can start the database server with these commands:
 
@@ -36,11 +66,52 @@ or
 
 pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -l reg_file start
 
-Create the database "mydb"
+Now create the database "tldb"
 
-$ createdb mydb
+$ initdb tldb
+
+Some messages appears:
+
+    Los archivos de este cluster serán de propiedad del usuario «jordi».
+    Este usuario también debe ser quien ejecute el proceso servidor.
+    El cluster será inicializado con configuración regional «es_ES.UTF-8».
+    La codificación por omisión ha sido por lo tanto definida a «UTF8».
+    La configuración de búsqueda en texto ha sido definida a «spanish».
+    
+    creando el directorio tldb ... hecho
+    creando subdirectorios ... hecho
+    seleccionando el valor para max_connections ... 100
+    seleccionando el valor para shared_buffers ... 32MB
+    creando archivos de configuración ... hecho
+    creando base de datos template1 en tldb/base/1 ... hecho
+    inicializando pg_authid ... hecho
+    inicializando dependencias ... hecho
+    creando las vistas de sistema ... hecho
+    cargando las descripciones de los objetos del sistema ... hecho
+    creando algoritmos de ordenamiento ... hecho
+    creando conversiones ... hecho
+    creando diccionarios ... hecho
+    estableciendo privilegios en objetos predefinidos ... hecho
+    creando el esquema de información ... hecho
+    instalando el lenguaje PL/pgSQL ... hecho
+    haciendo vacuum a la base de datos template1 ... hecho
+    copiando template1 a template0 ... hecho
+    copiando template1 a postgres ... hecho
+    
+    ATENCIÓN: activando autentificación «trust» para conexiones locales.
+    Puede cambiar esto editando pg_hba.conf o usando el parámetro -A,
+    o --auth-local y --auth-host la próxima vez que ejecute initdb.
+    
+    Completado. Puede iniciar el servidor de bases de datos usando:
+    
+    postgres -D tldb
+    o
+    pg_ctl -D tldb -l archivo_de_registro start
+
 
 To delete this database execute:
+
+### dropdb -- Erase a new PostgreSQL database cluster
 
 $ dropdb mydb
 
