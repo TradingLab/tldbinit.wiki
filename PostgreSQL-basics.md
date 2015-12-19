@@ -112,7 +112,7 @@ Some messages appears:
 ## Starting the Database Server
 
 
-    $ postgres -D tldb
+    $ ~/postgres -D tldb
 
 or
 
