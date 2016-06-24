@@ -67,7 +67,7 @@ or
 
     pg_ctl -D /var/run/media/jordi/aeb69ef0-aa4d-4545-8cd4-8f6aa18f302f/jordi/data -l reg_file start
 
-Now create the database cluster "tldb"
+While running, open a new console, and create the database cluster "tldb"
 
     $ initdb tldb
 
